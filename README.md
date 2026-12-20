@@ -43,6 +43,10 @@ Get the newest files from the [Releases](../../releases) page.
 | `Lumen-Launcher-1.0.0-windows-x64.zip` | Windows 10 / 11 (64-bit) | Portable. Unzip it and run `Lumen Launcher.exe`. Java is included. |
 | `lumen-launcher-all.jar` | Windows with Java 21 or newer | Run with `java -jar lumen-launcher-all.jar`. |
 
+**If Windows shows "Windows protected your PC":** click **More info** → **Run anyway**. You can also right-click the downloaded zip, open **Properties**, tick **Unblock**, and then extract it.
+
+Why: the launcher has no paid code signing certificate, so Windows SmartScreen does not know the app yet. Windows also marks files from the internet, and it checks unsigned new files before they run. The two steps above tell Windows that you trust the file.
+
 You need a legal copy of Minecraft: Java Edition to play. Lumen Launcher is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.
 
 ## Run from source
