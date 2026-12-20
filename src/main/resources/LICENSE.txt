@@ -1,0 +1,10 @@
+Lumen Launcher
+Copyright (c) 2026 Eric B. Philip. All rights reserved.
+
+This software and its source code are the property of Eric B. Philip.
+No copying, modification, distribution, or reuse is allowed without prior
+written permission. See the LICENSE file in the project repository for the
+full terms.
+
+Lumen Launcher is not an official Minecraft product. It is not approved by
+or associated with Mojang or Microsoft.

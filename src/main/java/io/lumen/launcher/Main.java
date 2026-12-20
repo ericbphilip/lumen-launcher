@@ -1,3 +1,7 @@
+/*
+ * Lumen Launcher - Copyright (c) 2026 Eric B. Philip. All rights reserved.
+ * Unauthorized copying, modification, or distribution of this file is not allowed.
+ */
 package io.lumen.launcher;
 
 import io.lumen.launcher.core.Dirs;

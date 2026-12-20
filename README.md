@@ -98,6 +98,10 @@ src/main/resources/
 src/test/java/   JUnit 5 tests, including UI smoke snapshots
 ```
 
-## License
+## Copyright and license
 
-MIT. See [LICENSE](LICENSE).
+Copyright (c) 2026 Eric B. Philip. All rights reserved.
+
+Lumen Launcher and its source code are the property of Eric B. Philip. You may not copy, modify, publish, distribute, sell, or reuse any part of this project without prior written permission. See [LICENSE](LICENSE) for the full terms.
+
+Lumen Launcher is not an official Minecraft product. It is not approved by or associated with Mojang or Microsoft.
