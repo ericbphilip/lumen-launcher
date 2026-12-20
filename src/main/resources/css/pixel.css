@@ -1,0 +1,32 @@
+.root {
+    -fx-font-family: "Press Start 2P", "Consolas", monospace;
+    -fx-font-size: 10px;
+    -bg-0: #14121f;
+    -bg-1: #1c1930;
+    -bg-2: #262240;
+    -bg-3: #37315c;
+    -text: #f4f0ff;
+    -muted: #a49cc4;
+    -border: #4b4477;
+}
+.label { -fx-line-spacing: 2px; }
+.title { -fx-font-size: 20px; }
+.h1 { -fx-font-size: 24px; }
+.card, .card-2, .button, .text-field, .play-button {
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+}
+.card {
+    -fx-border-color: -border;
+    -fx-border-width: 3px;
+}
+.button {
+    -fx-border-color: -border;
+    -fx-border-width: 2px;
+    -fx-padding: 8px 12px;
+}
+.play-button {
+    -fx-border-color: #ffffff;
+    -fx-border-width: 3px;
+    -fx-font-size: 16px;
+}

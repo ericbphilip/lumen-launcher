@@ -1,0 +1,119 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
+}
+
+group = 'io.lumen'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+}
+
+javafx {
+    version = '21.0.5'
+    modules = ['javafx.controls', 'javafx.media', 'javafx.swing']
+}
+
+dependencies {
+    implementation 'com.google.code.gson:gson:2.15.0'
+    implementation 'org.slf4j:slf4j-api:2.0.17'
+    runtimeOnly 'ch.qos.logback:logback-classic:1.5.38'
+    implementation 'org.kordamp.ikonli:ikonli-javafx:12.4.0'
+    implementation 'org.kordamp.ikonli:ikonli-fontawesome5-pack:12.4.0'
+
+    testImplementation platform('org.junit:junit-bom:5.14.5')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+application {
+    mainClass = 'io.lumen.launcher.Main'
+    applicationDefaultJvmArgs = ['-Dfile.encoding=UTF-8']
+}
+
+test {
+    useJUnitPlatform()
+    testLogging { events 'failed' }
+}
+
+jar {
+    archiveFileName = 'lumen-launcher.jar'
+    manifest {
+        attributes 'Main-Class': 'io.lumen.launcher.Main'
+    }
+}
+
+// Single runnable fat jar (JavaFX natives included, extracted at runtime by JavaFX).
+tasks.register('fatJar', Jar) {
+    dependsOn configurations.runtimeClasspath
+    archiveFileName = 'lumen-launcher-all.jar'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    manifest {
+        attributes 'Main-Class': 'io.lumen.launcher.Main'
+    }
+    from sourceSets.main.output
+    from({ configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) } }) {
+        exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA'
+        exclude 'module-info.class'
+        exclude 'META-INF/versions/*/module-info.class'
+    }
+    exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA'
+}
+
+// jpackage: portable app image with bundled runtime, then a Windows installer when WiX is present.
+def jpackageInput = layout.buildDirectory.dir('jpackage-input')
+def jpackageOut = layout.buildDirectory.dir('jpackage')
+
+tasks.register('prepareJpackage', Sync) {
+    dependsOn 'fatJar'
+    from(tasks.named('fatJar').flatMap { it.archiveFile })
+    into jpackageInput
+}
+
+tasks.register('jpackageImage', Exec) {
+    dependsOn 'prepareJpackage'
+    onlyIf { org.gradle.internal.os.OperatingSystem.current().isWindows() }
+    doFirst { delete jpackageOut.get().dir('Lumen Launcher') }
+    commandLine 'jpackage',
+            '--type', 'app-image',
+            '--name', 'Lumen Launcher',
+            '--app-version', project.version,
+            '--input', jpackageInput.get().asFile.absolutePath,
+            '--main-jar', 'lumen-launcher-all.jar',
+            '--main-class', 'io.lumen.launcher.Main',
+            '--dest', jpackageOut.get().asFile.absolutePath,
+            '--icon', file('src/main/resources/icons/icon.ico').absolutePath,
+            '--java-options', '-Xmx768m',
+            '--java-options', '-Dfile.encoding=UTF-8',
+            '--vendor', 'Lumen',
+            '--description', 'Lumen Launcher for Minecraft Java Edition'
+}
+
+tasks.register('jpackageInstaller', Exec) {
+    dependsOn 'jpackageImage'
+    onlyIf { org.gradle.internal.os.OperatingSystem.current().isWindows() }
+    commandLine 'jpackage',
+            '--type', 'exe',
+            '--name', 'Lumen Launcher',
+            '--app-version', project.version,
+            '--app-image', jpackageOut.get().dir('Lumen Launcher').asFile.absolutePath,
+            '--dest', jpackageOut.get().asFile.absolutePath,
+            '--icon', file('src/main/resources/icons/icon.ico').absolutePath,
+            '--vendor', 'Lumen',
+            '--win-dir-chooser',
+            '--win-menu',
+            '--win-shortcut',
+            '--win-per-user-install'
+}

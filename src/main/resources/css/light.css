@@ -1,0 +1,32 @@
+.root {
+    -bg-0: #f3efe6;
+    -bg-1: #ffffff;
+    -bg-2: #f6f2e9;
+    -bg-3: #e9e2d2;
+    -text: #211d14;
+    -muted: #6e6656;
+    -border: rgba(60, 45, 15, 0.13);
+    -accent: #c8851e;
+    -accent-soft: rgba(200, 133, 30, 0.16);
+    -fx-background-color: -bg-0;
+}
+.sidebar { -fx-background-color: #fbf8f1; -fx-border-color: transparent rgba(60, 45, 15, 0.10) transparent transparent; }
+.sidebar .button { -fx-text-fill: -muted; }
+.sidebar .button:hover { -fx-background-color: rgba(60, 45, 15, 0.05); -fx-text-fill: -text; }
+.title-bar { -fx-background-color: #fbf8f1; }
+.logo { -fx-text-fill: #c8851e; }
+.card { -fx-background-color: #ffffff; -fx-effect: dropshadow(gaussian, rgba(60, 45, 15, 0.10), 14, 0, 0, 4); }
+.card-2 { -fx-background-color: rgba(60, 45, 15, 0.04); }
+.chip { -fx-background-color: rgba(60, 45, 15, 0.07); }
+.hero-wrap, .stat { -fx-effect: dropshadow(gaussian, rgba(60, 45, 15, 0.12), 14, 0, 0, 4); }
+.play-button, .button.primary, .window-button:hover { -fx-text-fill: #ffffff; }
+.window-button {
+    -fx-background-color: rgba(0, 0, 0, 0.07);
+    -fx-border-color: rgba(0, 0, 0, 0.18);
+}
+.window-button .glyph-icon { -fx-fill: -text; -fx-icon-color: -text; }
+.window-button:hover { -fx-background-color: -accent; }
+.window-button:hover .glyph-icon { -fx-fill: #0b0b12; -fx-icon-color: #0b0b12; }
+.window-button.close-button:hover { -fx-background-color: -danger; }
+.window-button.close-button:hover .glyph-icon { -fx-fill: #ffffff; -fx-icon-color: #ffffff; }
+.combo-box-popup .list-view { -fx-background-color: #ffffff; }

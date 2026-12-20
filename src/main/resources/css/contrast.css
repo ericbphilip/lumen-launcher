@@ -1,0 +1,19 @@
+.root {
+    -bg-0: #000000;
+    -bg-1: #000000;
+    -bg-2: #101010;
+    -bg-3: #1f1f1f;
+    -text: #ffffff;
+    -muted: #d8d8d8;
+    -border: #ffff00;
+    -accent: #ffe600;
+    -accent-soft: rgba(255, 230, 0, 0.25);
+    -danger: #ff6b6b;
+}
+.card, .card-2, .button, .text-field {
+    -fx-border-color: #ffe600;
+    -fx-border-width: 2px;
+    -fx-background-radius: 0;
+}
+.button.primary { -fx-text-fill: #000000; }
+.label.muted { -fx-text-fill: #e6e6e6; }

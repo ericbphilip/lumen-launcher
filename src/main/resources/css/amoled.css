@@ -1,0 +1,12 @@
+.root {
+    -bg-0: #000000;
+    -bg-1: #0a0906;
+    -bg-2: #12100a;
+    -bg-3: #1c1910;
+    -text: #f2eee4;
+    -muted: #948c7c;
+    -border: rgba(255, 238, 205, 0.08);
+    -accent-soft: rgba(229, 162, 60, 0.14);
+}
+.card, .card-2 { -fx-background-color: -bg-1; -fx-effect: null; }
+.sidebar, .title-bar { -fx-background-color: #000000; }
